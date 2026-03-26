@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Nilai</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    {% include 'header.html' %}
+    <div class="full-screen-card d-flex align-items-center">
+        <!-- Main Content -->
+        <div class="col-md-10 p-4">
+            <h1 class="mb-4">Laporan Nilai & IPK Mahasiswa</h1>
+            <div class="card">
+                <div class="card-body">
+                    <p><strong>Total SKS:</strong> {{ total_sks }}</p>
+                    <p><strong>IPK:</strong> {{ "%.2f" | format(ipk) }}</p>
+
+                    <h2 class="mt-4">Detail Mata Kuliah</h2>
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>Kode Mata Kuliah</th>
+                                <th>Mata Kuliah</th>
+                                <th>SKS</th>
+                                <th>Nilai</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for matkul in list_matkul %}
+                            <tr>
+                                <td>{{ matkul.kode_matkul }}</td>
+                                <td>{{ matkul.matkul }}</td>
+                                <td>{{ matkul.sks }}</td>
+                                <td>{{ matkul.nilai }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary mt-3">Kembali ke Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

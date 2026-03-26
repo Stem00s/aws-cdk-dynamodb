@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grafik Nilai</title>
+</head>
+<body>
+    {% include 'header.html' %}
+    <div class="full-screen-card d-flex align-items-center">
+    <h1>Grafik Nilai Mahasiswa</h1>
+    <img src="data:image/png;base64,{{ graph_image }}" alt="Nilai Grafik">
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grafik IPK</title>
+</head>
+<body>
+    {% if graph_image %}
+    <div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+        <img src="data:image/png;base64,{{ graph_image }}" 
+             alt="Grafik IPK" 
+             style="width: 100%; height: auto;">
+    </div>
+    {% else %}
+    <p>No graph data available</p>
+    {% endif %}
+</body>
+</html>
